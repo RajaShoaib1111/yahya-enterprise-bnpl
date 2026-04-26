@@ -5,13 +5,13 @@
   --background: #ffffff;
   --foreground: #2C3E50;
 
-  /* Primary Gradient Green */
-  --green-light: #A8E6CF;
-  --green-dark: #2D6A4F;
+  /* Primary Gradient Blue */
+  --green-light: #BAE6FD;
+  --green-dark: #0284C7;
 
   /* Accent Colors */
-  --navy: #1e3a5f;
-  --gold: #D4AF37;
+  --navy: #0c1a3a;
+  --gold: #F59E0B;
   --charcoal: #2C3E50;
 }
 

@@ -1,4 +1,12 @@
+'use client';
+
+import { motion, useInView } from 'framer-motion';
+import { useRef } from 'react';
+
 export default function HowItWorks() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, amount: 0.2 });
+
   const steps = [
     {
       number: 1,
@@ -43,55 +51,86 @@ export default function HowItWorks() {
   ];
 
   return (
-    <section className="py-16 bg-gradient-to-b from-gray-50 to-white">
+    <section className="py-16 bg-gradient-to-b from-[#e0f2fe] to-white" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+        <motion.div
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 40 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+        >
           <h2 className="text-3xl sm:text-4xl font-bold text-[var(--navy)] mb-4">
             How It Works
           </h2>
           <p className="text-lg text-[var(--charcoal)] max-w-2xl mx-auto">
             Get started with our simple 4-step process
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
-          {/* Connection lines (hidden on mobile) */}
-          <div className="hidden lg:block absolute top-20 left-0 right-0 h-0.5 bg-gradient-to-r from-[var(--green-light)] via-[var(--green-dark)] to-[var(--green-light)]" style={{ top: '5rem' }} />
+          {/* Animated connection line */}
+          <motion.div
+            className="hidden lg:block absolute h-0.5 bg-gradient-to-r from-[var(--green-light)] via-[var(--green-dark)] to-[var(--green-light)]"
+            style={{ top: '5rem', left: '12%', right: '12%', originX: 0 }}
+            initial={{ scaleX: 0 }}
+            animate={isInView ? { scaleX: 1 } : {}}
+            transition={{ duration: 1.2, delay: 0.4, ease: 'easeOut' }}
+          />
 
           {steps.map((step, index) => (
-            <div
+            <motion.div
               key={index}
               className="relative"
+              initial={{ opacity: 0, y: 50 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: index * 0.15 + 0.3 }}
             >
-              <div className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-100 h-full flex flex-col items-center text-center">
-                {/* Step Number Circle */}
+              <motion.div
+                className="bg-white rounded-xl p-6 shadow-lg border border-gray-100 h-full flex flex-col items-center text-center"
+                whileHover={{
+                  y: -8,
+                  boxShadow: '0 20px 40px -8px rgba(2, 132, 199, 0.22)',
+                  borderColor: 'var(--green-light)',
+                }}
+                transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+              >
                 <div className="relative mb-4">
-                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[var(--green-light)] to-[var(--green-dark)] flex items-center justify-center text-white shadow-lg z-10 relative">
+                  <motion.div
+                    className="w-20 h-20 rounded-full bg-gradient-to-br from-[var(--green-light)] to-[var(--green-dark)] flex items-center justify-center text-white shadow-lg z-10 relative"
+                    whileHover={{ rotate: 12, scale: 1.1 }}
+                    transition={{ type: 'spring', stiffness: 300 }}
+                  >
                     {step.icon}
-                  </div>
-                  <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-[var(--gold)] flex items-center justify-center text-white font-bold text-sm shadow-md">
+                  </motion.div>
+                  <motion.div
+                    className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-[var(--gold)] flex items-center justify-center text-white font-bold text-sm shadow-md"
+                    initial={{ scale: 0, rotate: -180 }}
+                    animate={isInView ? { scale: 1, rotate: 0 } : {}}
+                    transition={{ type: 'spring', delay: index * 0.15 + 0.65 }}
+                  >
                     {step.number}
-                  </div>
+                  </motion.div>
                 </div>
 
-                {/* Content */}
-                <h3 className="text-xl font-bold text-[var(--navy)] mb-2">
-                  {step.title}
-                </h3>
-                <p className="text-[var(--charcoal)] flex-grow">
-                  {step.description}
-                </p>
-              </div>
+                <h3 className="text-xl font-bold text-[var(--navy)] mb-2">{step.title}</h3>
+                <p className="text-[var(--charcoal)] flex-grow">{step.description}</p>
+              </motion.div>
 
-              {/* Arrow for mobile */}
               {index < steps.length - 1 && (
                 <div className="lg:hidden flex justify-center my-4">
-                  <svg className="w-6 h-6 text-[var(--green-dark)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <motion.svg
+                    className="w-6 h-6 text-[var(--green-dark)]"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    animate={{ y: [0, 6, 0] }}
+                    transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+                  >
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-                  </svg>
+                  </motion.svg>
                 </div>
               )}
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

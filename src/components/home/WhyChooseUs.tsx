@@ -1,4 +1,12 @@
+'use client';
+
+import { motion, useInView } from 'framer-motion';
+import { useRef } from 'react';
+
 export default function WhyChooseUs() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, amount: 0.15 });
+
   const features = [
     {
       title: 'Flexible Payment Plans',
@@ -57,54 +65,77 @@ export default function WhyChooseUs() {
   ];
 
   return (
-    <section className="py-16 bg-white">
+    <section className="py-16 bg-white" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
+        <motion.div
+          className="text-center mb-12"
+          initial={{ opacity: 0, y: 40 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+        >
           <h2 className="text-3xl sm:text-4xl font-bold text-[var(--navy)] mb-4">
             Why Choose Yahya Enterprise?
           </h2>
           <p className="text-lg text-[var(--charcoal)] max-w-2xl mx-auto">
             We offer the best BNPL experience with transparent terms and reliable service
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {features.map((feature, index) => (
-            <div
+            <motion.div
               key={index}
-              className="group bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 hover:border-[var(--green-light)]"
+              className="group bg-white rounded-xl p-6 shadow-md border border-gray-100 cursor-default"
+              initial={{ opacity: 0, y: 40 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              whileHover={{
+                y: -7,
+                boxShadow: '0 20px 40px -8px rgba(2, 132, 199, 0.2)',
+                borderColor: '#BAE6FD',
+              }}
             >
               <div className="flex items-start space-x-4">
-                <div className="flex-shrink-0">
-                  <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-[var(--green-light)] to-[var(--green-dark)] flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-300">
-                    {feature.icon}
-                  </div>
-                </div>
+                <motion.div
+                  className="flex-shrink-0 w-12 h-12 rounded-lg bg-gradient-to-br from-[var(--green-light)] to-[var(--green-dark)] flex items-center justify-center text-white shadow-sm"
+                  whileHover={{ rotate: 10, scale: 1.15 }}
+                  transition={{ type: 'spring', stiffness: 400 }}
+                >
+                  {feature.icon}
+                </motion.div>
                 <div className="flex-1">
                   <h3 className="text-lg font-bold text-[var(--navy)] mb-2 group-hover:text-[var(--green-dark)] transition-colors">
                     {feature.title}
                   </h3>
-                  <p className="text-[var(--charcoal)]">
-                    {feature.description}
-                  </p>
+                  <p className="text-[var(--charcoal)]">{feature.description}</p>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
 
-        {/* CTA */}
-        <div className="mt-12 text-center">
+        <motion.div
+          className="mt-12 text-center"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={isInView ? { opacity: 1, scale: 1 } : {}}
+          transition={{ duration: 0.5, delay: 0.7 }}
+        >
           <p className="text-lg text-[var(--charcoal)] mb-6">
             Ready to get started with flexible payments?
           </p>
-          <a
+          <motion.a
             href="/calculator"
-            className="inline-block px-8 py-4 bg-gradient-to-r from-[var(--green-light)] to-[var(--green-dark)] hover:from-[var(--green-dark)] hover:to-[var(--green-light)] text-white font-bold rounded-lg shadow-lg transition-all duration-300 transform hover:scale-105"
+            className="inline-block px-8 py-4 bg-gradient-to-r from-[var(--green-light)] to-[var(--green-dark)] text-white font-bold rounded-lg shadow-lg"
+            whileHover={{
+              scale: 1.06,
+              boxShadow: '0 15px 35px -5px rgba(2, 132, 199, 0.4)',
+            }}
+            whileTap={{ scale: 0.97 }}
+            transition={{ type: 'spring', stiffness: 300 }}
           >
             Calculate Your Payments Now
-          </a>
-        </div>
+          </motion.a>
+        </motion.div>
       </div>
     </section>
   );

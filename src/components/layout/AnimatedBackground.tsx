@@ -9,28 +9,22 @@ export default function AnimatedBackground() {
 
   useEffect(() => {
     setMounted(true);
-    setDimensions({
-      width: window.innerWidth,
-      height: window.innerHeight,
-    });
-
-    const handleResize = () => {
-      setDimensions({
-        width: window.innerWidth,
-        height: window.innerHeight,
-      });
-    };
-
+    setDimensions({ width: window.innerWidth, height: window.innerHeight });
+    const handleResize = () =>
+      setDimensions({ width: window.innerWidth, height: window.innerHeight });
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   const shapes = [
-    { size: 300, delay: 0, duration: 20, color: 'rgba(168, 230, 207, 0.1)' },
-    { size: 200, delay: 2, duration: 15, color: 'rgba(45, 106, 79, 0.08)' },
-    { size: 400, delay: 4, duration: 25, color: 'rgba(212, 175, 55, 0.06)' },
-    { size: 150, delay: 1, duration: 18, color: 'rgba(168, 230, 207, 0.12)' },
-    { size: 250, delay: 3, duration: 22, color: 'rgba(30, 58, 95, 0.05)' },
+    { size: 350, delay: 0,   duration: 20, color: 'rgba(186, 230, 253, 0.18)' },
+    { size: 220, delay: 2,   duration: 15, color: 'rgba(2, 132, 199, 0.09)'   },
+    { size: 420, delay: 4,   duration: 25, color: 'rgba(125, 211, 252, 0.12)' },
+    { size: 160, delay: 1,   duration: 18, color: 'rgba(186, 230, 253, 0.20)' },
+    { size: 280, delay: 3,   duration: 22, color: 'rgba(14, 165, 233, 0.08)'  },
+    { size: 190, delay: 5,   duration: 17, color: 'rgba(56, 189, 248, 0.14)'  },
+    { size: 310, delay: 1.5, duration: 23, color: 'rgba(186, 230, 253, 0.10)' },
+    { size: 130, delay: 6,   duration: 14, color: 'rgba(2, 132, 199, 0.11)'   },
   ];
 
   if (!mounted) return null;
@@ -41,11 +35,7 @@ export default function AnimatedBackground() {
         <motion.div
           key={index}
           className="absolute rounded-full blur-3xl"
-          style={{
-            width: shape.size,
-            height: shape.size,
-            background: shape.color,
-          }}
+          style={{ width: shape.size, height: shape.size, background: shape.color }}
           initial={{
             x: Math.random() * dimensions.width,
             y: Math.random() * dimensions.height,
@@ -61,48 +51,39 @@ export default function AnimatedBackground() {
               Math.random() * dimensions.height,
               Math.random() * dimensions.height,
             ],
-            scale: [1, 1.2, 1],
-            opacity: [0.3, 0.6, 0.3],
+            scale: [1, 1.35, 0.85, 1],
+            opacity: [0.3, 0.7, 0.4, 0.3],
           }}
-          transition={{
-            duration: shape.duration,
-            delay: shape.delay,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
+          transition={{ duration: shape.duration, delay: shape.delay, repeat: Infinity, ease: 'easeInOut' }}
         />
       ))}
 
-      {/* Gradient Orbs */}
+      {/* Gradient orbs */}
       <motion.div
-        className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full opacity-20"
-        style={{
-          background: 'radial-gradient(circle, rgba(168,230,207,0.4) 0%, transparent 70%)',
-        }}
-        animate={{
-          scale: [1, 1.3, 1],
-          opacity: [0.2, 0.4, 0.2],
-        }}
-        transition={{
-          duration: 8,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
+        className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full"
+        style={{ background: 'radial-gradient(circle, rgba(186,230,253,0.55) 0%, transparent 70%)' }}
+        animate={{ scale: [1, 1.4, 1], opacity: [0.3, 0.55, 0.3] }}
+        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+      />
+      <motion.div
+        className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full"
+        style={{ background: 'radial-gradient(circle, rgba(2,132,199,0.28) 0%, transparent 70%)' }}
+        animate={{ scale: [1.3, 1, 1.3], opacity: [0.4, 0.2, 0.4] }}
+        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+      />
+      <motion.div
+        className="absolute top-2/3 left-1/2 w-72 h-72 rounded-full"
+        style={{ background: 'radial-gradient(circle, rgba(56,189,248,0.22) 0%, transparent 70%)' }}
+        animate={{ scale: [1, 1.25, 1], opacity: [0.2, 0.4, 0.2], x: [-30, 30, -30] }}
+        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
       />
 
-      <motion.div
-        className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full opacity-20"
+      {/* Subtle grid overlay */}
+      <div
+        className="absolute inset-0 opacity-[0.025]"
         style={{
-          background: 'radial-gradient(circle, rgba(45,106,79,0.4) 0%, transparent 70%)',
-        }}
-        animate={{
-          scale: [1.3, 1, 1.3],
-          opacity: [0.4, 0.2, 0.4],
-        }}
-        transition={{
-          duration: 10,
-          repeat: Infinity,
-          ease: 'easeInOut',
+          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M 60 0 L 0 0 0 60' fill='none' stroke='%230284C7' stroke-width='1'/%3E%3C/svg%3E")`,
+          backgroundSize: '60px 60px',
         }}
       />
     </div>

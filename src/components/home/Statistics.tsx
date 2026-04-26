@@ -78,7 +78,7 @@ export default function Statistics() {
               transition={{ duration: 0.6, delay: index * 0.1 }}
               whileHover={{
                 scale: 1.05,
-                boxShadow: '0 25px 50px -12px rgba(45, 106, 79, 0.25)',
+                boxShadow: '0 25px 50px -12px rgba(2, 132, 199, 0.25)',
                 rotateY: 5,
               }}
               style={{ transformStyle: 'preserve-3d' }}
